@@ -1,0 +1,30 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+.cards{
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   padding:  5%;
+   gap: 50px;
+   background-color: #000000;
+}
+.card{
+    width: 400px;
+    /* border: 2px solid rgb(119, 112, 103); */
+    padding: 20px; 
+    background-color:  #212121;
+    border-radius: 15px;
+    color: rgb(176, 179, 181);
+    /* height: 150px; */
+}
+.card h3{
+    padding-bottom: 5px;
+    font-family: 'Times New Roman', Times, serif;
+    color:rgb(228, 233, 236);
+}
+.card p{
+    padding: 8px 0px;
+}
