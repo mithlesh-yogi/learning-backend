@@ -1,14 +1,17 @@
 import mongoose from 'mongoose'
 import { DB_NAME } from '../constants.js'
-console.log("url",process.env.MONGODB_URI);
 
 const DBconnect = async () => {
-    if (!process.env.MONGODB_URI) {
+    const connectionString = process.env.MONGODB_URI
+
+    if (!connectionString) {
         throw new Error('MONGODB_URI is not defined in .env')
     }
 
-    const connectionString = `${process.env.MONGODB_URI}/${DB_NAME}`
-    const connectionInstance = await mongoose.connect(connectionString)
+    const connectionInstance = await mongoose.connect(connectionString, {
+        dbName: DB_NAME,
+        serverSelectionTimeoutMS: 5000,
+    })
 
     console.log(`MONGODB IS CONNECTED !! DB HOST : ${connectionInstance.connection.host}`)
     return connectionInstance

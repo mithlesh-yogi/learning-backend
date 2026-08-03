@@ -1,0 +1,16 @@
+{
+  "name": "mysql",
+  "version": "1.0.0",
+  "description": "how to connect mysql to node.js",
+  "license": "ISC",
+  "author": "mithlesh yogi",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node index.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "mysql2": "^3.23.2"
+  }
+}

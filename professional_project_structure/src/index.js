@@ -5,13 +5,14 @@ import DBconnect from './db/index.js'
 const startServer = async () => {
     try {
         await DBconnect()
+
+        app.listen(process.env.PORT || 8000, () => {
+            console.log(`server is running at port : ${process.env.PORT || 8000}`)
+        })
     } catch (error) {
         console.log('DB connection failed:', error.message)
+        process.exit(1)
     }
-
-    app.listen(process.env.PORT || 8000, () => {
-        console.log(`server is running at port : ${process.env.PORT || 8000}`)
-    })
 }
 
 startServer()
